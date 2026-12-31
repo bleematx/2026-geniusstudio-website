@@ -362,6 +362,31 @@
       let activeProduct = null;
       let selectedPlan = null;
 
+      function isNumericOnlyPrice(amount) {
+        const s = String(amount || '').trim();
+        return Boolean(s) && /^[\d,.\s]+$/.test(s);
+      }
+
+      function formatPriceText(amount) {
+        const s = String(amount || '').trim();
+        if (!s) return '';
+        return isNumericOnlyPrice(s) ? `${s} IQD` : s;
+      }
+
+      function appendFormattedAmount(parentEl, amount) {
+        const s = String(amount || '').trim();
+        if (!s) return;
+        if (isNumericOnlyPrice(s)) {
+          parentEl.appendChild(document.createTextNode(s));
+          const cur = document.createElement('span');
+          cur.className = 'price-currency';
+          cur.textContent = 'IQD';
+          parentEl.appendChild(cur);
+        } else {
+          parentEl.textContent = s;
+        }
+      }
+
       function clearDynamicNodes() {
         storeGrid.querySelectorAll('.product-card, .product-card--skeleton').forEach(el => el.remove());
         cardElements = [];
@@ -494,11 +519,19 @@
           : [];
 
         if (validPrices.length > 0) {
+          const isSingle = validPrices.length === 1;
+          const isOddMulti = validPrices.length > 2 && validPrices.length % 2 === 1;
           const pricesWrap = document.createElement('div');
-          pricesWrap.className = 'product-card__prices';
-          validPrices.forEach(p => {
-            const row = document.createElement('div');
-            row.className = 'product-card__price-row';
+          pricesWrap.className = 'product-card__prices ' +
+            (isSingle ? 'product-card__prices--single' : 'product-card__prices--multi') +
+            (isOddMulti ? ' product-card__prices--odd' : '');
+
+          validPrices.forEach((p, priceIdx) => {
+            const tile = document.createElement('div');
+            tile.className = 'product-card__price-tile';
+            tile.setAttribute('role', 'button');
+            tile.setAttribute('tabindex', '0');
+            tile.setAttribute('aria-label', `${product.name} — ${p.label || 'Plan'} ${formatPriceText(p.amount)}`);
 
             const lbl = document.createElement('span');
             lbl.className = 'product-card__price-label';
@@ -506,11 +539,25 @@
 
             const amt = document.createElement('span');
             amt.className = 'product-card__price-amount';
-            amt.textContent = p.amount || '';
+            appendFormattedAmount(amt, p.amount);
 
-            row.appendChild(lbl);
-            row.appendChild(amt);
-            pricesWrap.appendChild(row);
+            tile.appendChild(lbl);
+            tile.appendChild(amt);
+
+            tile.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              openModal(product, priceIdx);
+            });
+            tile.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                openModal(product, priceIdx);
+              }
+            });
+
+            pricesWrap.appendChild(tile);
           });
           body.appendChild(pricesWrap);
         }
@@ -525,7 +572,7 @@
 
         card.addEventListener('click', (e) => {
           e.preventDefault();
-          openModal(product);
+          openModal(product, 0);
         });
 
         return card;
@@ -598,7 +645,7 @@
         let labelSuffix = '';
 
         if (selectedPlan) {
-          const parts = [selectedPlan.label, selectedPlan.amount].filter(Boolean);
+          const parts = [selectedPlan.label, formatPriceText(selectedPlan.amount)].filter(Boolean);
           if (parts.length) {
             labelSuffix = ` (${parts.join(' - ')})`;
           }
@@ -617,7 +664,7 @@
         modalFallback.href = `contact.html?service=Original%20Software%20Licence&product=${encodeURIComponent(fullProduct)}`;
       }
 
-      function openModal(product) {
+      function openModal(product, initialPlanIdx = 0) {
         activeProduct = product;
         selectedPlan = null;
 
@@ -654,11 +701,12 @@
         }
 
         if (validPrices.length > 0) {
-          selectedPlan = validPrices[0];
+          const activeIdx = (initialPlanIdx >= 0 && initialPlanIdx < validPrices.length) ? initialPlanIdx : 0;
+          selectedPlan = validPrices[activeIdx];
           validPrices.forEach((plan, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'order-modal__plan-btn' + (idx === 0 ? ' is-selected' : '');
+            btn.className = 'order-modal__plan-btn' + (idx === activeIdx ? ' is-selected' : '');
 
             const meta = document.createElement('span');
             meta.className = 'order-modal__plan-meta';
@@ -672,7 +720,7 @@
             if (plan.amount) {
               const amt = document.createElement('span');
               amt.className = 'order-modal__plan-amount';
-              amt.textContent = plan.amount;
+              appendFormattedAmount(amt, plan.amount);
               meta.appendChild(amt);
             }
 
