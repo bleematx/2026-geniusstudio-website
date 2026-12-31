@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Store | Genius Studio</title>
+  <title>Store · Genius Studio</title>
   <meta name="description"
     content="Browse Genius Studio's store for official software licences including Adobe Creative Cloud, Microsoft Office, Autodesk, IDM and more.">
 
   <!-- Open Graph / Facebook / WhatsApp / Telegram -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://geniusstudio.tech/store.html">
-  <meta property="og:title" content="Store | Genius Studio">
+  <meta property="og:title" content="Store · Genius Studio">
   <meta property="og:description"
     content="Browse Genius Studio's store for official software licences including Adobe Creative Cloud, Microsoft Office, Autodesk, IDM and more.">
   <meta property="og:image" content="https://geniusstudio.tech/img/og-preview.png">
@@ -25,7 +25,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://geniusstudio.tech/store.html">
-  <meta name="twitter:title" content="Store | Genius Studio">
+  <meta name="twitter:title" content="Store · Genius Studio">
   <meta name="twitter:description"
     content="Browse Genius Studio's store for official software licences including Adobe Creative Cloud, Microsoft Office, Autodesk, IDM and more.">
   <meta name="twitter:image" content="https://geniusstudio.tech/img/og-preview.png">
@@ -318,7 +318,7 @@
         </div>
 
         <div class="order-modal__fallback">
-          <a id="modal-form-fallback" href="contact.html">Prefer the website contact form? <span>Open form &rarr;</span></a>
+          <a id="modal-form-fallback" href="contact.html">Prefer the website contact form? <span class="inline-cta">Open form<svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></span></a>
         </div>
       </div>
     </div>
@@ -568,7 +568,8 @@
 
         const action = document.createElement('span');
         action.className = 'product-card__action';
-        action.innerHTML = isOos ? 'Check Availability &rarr;' : 'Order Now &rarr;';
+        action.innerHTML = (isOos ? 'Check Availability' : 'Order Now') +
+          '<svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>';
         body.appendChild(action);
 
         card.appendChild(media);
@@ -662,10 +663,10 @@
 
         const encodedMsg = encodeURIComponent(messageText);
 
-        modalWaLink.href = `https://wa.me/message/EVDYGDIDD2ABM1?text=${encodedMsg}`;
+        modalWaLink.href = `https://wa.me/9647722124522?text=${encodedMsg}`;
         modalTgLink.href = `https://t.me/mohammedhx2?text=${encodedMsg}`;
-        modalMsLink.href = 'https://m.me/geniusstudio.tech';
-        modalFallback.href = `contact.html?service=Original%20Software%20Licence&product=${encodeURIComponent(fullProduct)}`;
+        modalMsLink.href = `https://m.me/geniusstudio.tech?text=${encodedMsg}`;
+        modalFallback.href = `contact.html?service=Original%20Software%20Licence&product=${encodeURIComponent(fullProduct)}${isOos ? '&status=out_of_stock' : ''}`;
       }
 
       function openModal(product, initialPlanIdx = 0) {

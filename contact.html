@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | Genius Studio</title>
+  <title>Contact · Genius Studio</title>
   <meta name="description"
     content="Get in touch with Genius Studio. Contact us for design, development, software, or marketing services.">
 
   <!-- Open Graph / Facebook / WhatsApp / Telegram -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://geniusstudio.tech/contact.html">
-  <meta property="og:title" content="Contact | Genius Studio">
+  <meta property="og:title" content="Contact · Genius Studio">
   <meta property="og:description"
     content="Get in touch with Genius Studio. Contact us for design, development, software, or marketing services.">
   <meta property="og:image" content="https://geniusstudio.tech/img/og-preview.png">
@@ -25,7 +25,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://geniusstudio.tech/contact.html">
-  <meta name="twitter:title" content="Contact | Genius Studio">
+  <meta name="twitter:title" content="Contact · Genius Studio">
   <meta name="twitter:description"
     content="Get in touch with Genius Studio. Contact us for design, development, software, or marketing services.">
   <meta name="twitter:image" content="https://geniusstudio.tech/img/og-preview.png">
@@ -331,6 +331,7 @@
       const urlParams = new URLSearchParams(window.location.search);
       const reqService = urlParams.get('service');
       const reqProduct = urlParams.get('product');
+      const reqStatus = urlParams.get('status');
 
       if (reqService) {
         options.forEach(option => {
@@ -347,7 +348,13 @@
       if (reqProduct) {
         const messageArea = document.getElementById('message');
         if (messageArea && !messageArea.value) {
-          messageArea.value = `Hello Genius Studio,\n\nI would like to inquire about purchasing an official licence for ${reqProduct}.\n\nPlease let me know the pricing, licence duration, and activation process.`;
+          if (reqStatus === 'out_of_stock') {
+            messageArea.value = `Hello Genius Studio,\n\nPlease let me know as soon as ${reqProduct} is back in stock.\n\nThank you!`;
+          } else if (reqProduct.includes('(')) {
+            messageArea.value = `Hello Genius Studio,\n\nI would like to order an official licence for ${reqProduct}.\n\nPlease let me know the payment and activation steps.`;
+          } else {
+            messageArea.value = `Hello Genius Studio,\n\nI would like to inquire about purchasing an official licence for ${reqProduct}.\n\nPlease let me know the pricing, licence duration, and activation process.`;
+          }
         }
       }
     })();

@@ -3159,6 +3159,28 @@ button {
   }
 }
 
+/* Sleek Animated Chevron Icon */
+.icon-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -2px;
+  transition: transform 0.22s var(--ease-apple);
+}
+
+.inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+}
+
+a:hover .icon-chevron,
+button:hover .icon-chevron,
+.product-card:hover .icon-chevron {
+  transform: translateX(3px);
+}
+
 /* Store Loading Skeleton */
 .product-card--skeleton {
   pointer-events: none;
