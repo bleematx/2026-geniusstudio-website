@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T18:38:16.701Z",
+  "updatedAt": "2026-12-31T18:39:42.435Z",
   "categories": [
     {
       "id": "photography",
@@ -44,11 +44,11 @@
       "prices": [
         {
           "label": "1 Month",
-          "amount": "20000"
+          "amount": "20,000"
         },
         {
           "label": "4 Months",
-          "amount": "50000"
+          "amount": "50,000"
         }
       ]
     },
