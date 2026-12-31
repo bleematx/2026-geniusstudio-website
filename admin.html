@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Admin | Genius Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('gs-theme');
+        var t = s || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="branding/favicon/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-page">
+
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Genius Studio Home">
+        <img src="img/GsLogo.svg" alt="Genius Studio Logo">
+        <span class="nav__logo-text">Genius <span>Studio</span></span>
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="store.html" class="btn btn--ghost">View Store</a>
+      </div>
+      <button class="nav__hamburger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" role="dialog" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="store.html">Store</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- ── SIGN IN VIEW ── -->
+      <div id="admin-auth" class="admin-auth">
+        <div class="admin-auth__header">
+          <div class="admin-auth__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h1 class="admin-auth__title">Store Admin</h1>
+          <p class="admin-auth__subtitle">Sign in with your GitHub token to update prices, upload posters, or manage store products — no database required.</p>
+          <span class="admin-auth__repo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            geniiius1/2026-geniusstudio-website
+          </span>
+        </div>
+
+        <form id="admin-auth-form" class="admin-auth__form" novalidate>
+          <div id="admin-auth-error" class="admin-alert admin-alert--error" role="alert"></div>
+
+          <div class="form-field">
+            <label for="gh-token-input">GitHub Personal Access Token</label>
+            <div class="token-input-wrap">
+              <input type="password" id="gh-token-input" placeholder="github_pat_..." autocomplete="current-password" required>
+              <button type="button" id="gh-token-toggle" class="token-toggle-btn" aria-label="Show token">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="admin-checkbox">
+            <input type="checkbox" id="gh-remember-check" checked>
+            <span>Keep me signed in on this browser (stored locally, never uploaded)</span>
+          </label>
+
+          <button type="submit" id="admin-auth-submit" class="btn btn--accent admin-auth__submit">
+            Sign In &amp; Load Store
+          </button>
+        </form>
+
+        <details class="admin-guide">
+          <summary>How to get your free GitHub Admin Token (1 min)</summary>
+          <ol class="admin-guide__steps">
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-Grained Tokens</a>.</li>
+            <li>Give it a name (e.g. <code>Genius Studio Admin</code>) and pick an expiration.</li>
+            <li>Under <strong>Repository access</strong>, select <strong>Only select repositories</strong> &rarr; <code>2026-geniusstudio-website</code>.</li>
+            <li>Under <strong>Permissions &rarr; Repository permissions</strong>, set <strong>Contents</strong> to <code>Read and write</code>.</li>
+            <li>Click <strong>Generate token</strong>, copy it, and paste it above.</li>
+          </ol>
+        </details>
+
+        <div class="admin-auth__demo">
+          <button type="button" id="admin-local-preview-btn" class="admin-link-btn">
+            Open local preview (edit &amp; download JSON without signing in)
+          </button>
+        </div>
+      </div>
+
+      <!-- ── ADMIN DASHBOARD ── -->
+      <div id="admin-dashboard" class="admin-dash">
+        <div class="admin-topbar">
+          <div class="admin-topbar__left">
+            <div class="admin-topbar__title-row">
+              <h1 class="admin-topbar__title">Store Manager</h1>
+              <span id="admin-conn-pill" class="admin-conn-pill">
+                <span class="admin-conn-pill__dot"></span>
+                <span id="admin-conn-text">Connected</span>
+              </span>
+            </div>
+            <p id="admin-meta-text" class="admin-topbar__meta">Loading store...</p>
+          </div>
+
+          <div class="admin-topbar__actions">
+            <button type="button" id="admin-add-btn" class="btn btn--accent admin-btn-sm">+ Add Product</button>
+            <button type="button" id="admin-reload-btn" class="btn btn--ghost admin-btn-sm" title="Reload latest from GitHub">Reload</button>
+            <a href="store.html" target="_blank" rel="noopener" class="btn btn--ghost admin-btn-sm">View Store &nearr;</a>
+            <button type="button" id="admin-signout-btn" class="btn btn--ghost admin-btn-sm">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- Sticky Unsaved Changes Bar -->
+        <div id="admin-dirty-bar" class="admin-dirty-bar" role="status">
+          <div class="admin-dirty-bar__info">
+            <span class="admin-dirty-bar__dot"></span>
+            <span id="admin-dirty-text">You have unsaved changes.</span>
+          </div>
+          <div class="admin-dirty-bar__actions">
+            <button type="button" id="admin-discard-btn" class="btn btn--ghost admin-btn-sm">Discard</button>
+            <button type="button" id="admin-download-btn" class="btn btn--accent admin-btn-sm" style="display:none;">Download products.json</button>
+            <button type="button" id="admin-publish-btn" class="btn btn--accent admin-btn-sm">Save &amp; Publish</button>
+          </div>
+        </div>
+
+        <!-- Publish Success Banner -->
+        <div id="admin-publish-banner" class="admin-publish-banner" role="status">
+          <span id="admin-publish-banner-text">Published to GitHub!</span>
+          <div class="admin-publish-banner__links">
+            <a href="store.html" target="_blank" rel="noopener">Open Store &nearr;</a>
+            <a id="admin-publish-commit-link" href="#" target="_blank" rel="noopener">View Commit</a>
+            <button type="button" id="admin-publish-banner-close" class="admin-publish-banner__close" aria-label="Dismiss">&times;</button>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <div class="admin-stat-card__label">Total Products</div>
+            <div id="stat-total" class="admin-stat-card__value">0</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-card__label">Active Live</div>
+            <div id="stat-active" class="admin-stat-card__value admin-stat-card__value--active">0</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-card__label">Out of Stock</div>
+            <div id="stat-oos" class="admin-stat-card__value admin-stat-card__value--oos">0</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-card__label">Hidden</div>
+            <div id="stat-hidden" class="admin-stat-card__value">0</div>
+          </div>
+        </div>
+
+        <!-- Search & Status Filters -->
+        <div class="admin-toolbar">
+          <div class="store-search-wrapper">
+            <svg class="store-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="admin-search" class="store-search-input" placeholder="Search products or prices..." autocomplete="off">
+            <button type="button" id="admin-search-clear" class="store-search-clear" aria-label="Clear search">&times;</button>
+          </div>
+
+          <div class="admin-status-filters" role="tablist" aria-label="Filter by status">
+            <button type="button" class="store-filter-btn admin-status-filter active" data-status="all">All</button>
+            <button type="button" class="store-filter-btn admin-status-filter" data-status="active">Active</button>
+            <button type="button" class="store-filter-btn admin-status-filter" data-status="out_of_stock">Out of Stock</button>
+            <button type="button" class="store-filter-btn admin-status-filter" data-status="hidden">Hidden</button>
+          </div>
+        </div>
+
+        <!-- Products List -->
+        <div id="admin-product-list" class="admin-list"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── ADD / EDIT PRODUCT MODAL ── -->
+  <div id="editor-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="admin-modal__dialog">
+      <div class="admin-modal__header">
+        <h2 id="editor-modal-title" class="admin-modal__title">Edit Product</h2>
+        <button type="button" id="editor-close" class="admin-modal__close" aria-label="Close editor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="editor-form" class="editor-form" novalidate>
+        <!-- Poster Upload -->
+        <div id="ed-poster-drop" class="poster-uploader">
+          <img id="ed-poster-preview" src="img/GsLogo.svg" alt="Poster Preview" class="poster-uploader__preview">
+          <div class="poster-uploader__controls">
+            <span class="poster-uploader__title">Product Poster Image</span>
+            <span class="poster-uploader__hint">Upload a new poster (JPG, PNG, or WebP). Automatically optimized to WebP and committed when you publish.</span>
+            <span id="ed-poster-status" class="poster-uploader__status"></span>
+            <div class="poster-uploader__btn-row">
+              <button type="button" id="ed-poster-upload-btn" class="btn btn--ghost admin-btn-sm">Upload New Poster</button>
+              <input type="file" id="ed-poster-file" accept="image/*" hidden>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="ed-name">Product Name</label>
+          <input type="text" id="ed-name" placeholder="e.g. Adobe Creative Cloud Pro" required>
+        </div>
+
+        <div class="editor-grid-2">
+          <div class="form-field">
+            <label for="ed-status">Store Status</label>
+            <select id="ed-status">
+              <option value="active">Active (Live &amp; Orderable)</option>
+              <option value="out_of_stock">Out of Stock (Visible with Badge)</option>
+              <option value="hidden">Hidden (Removed from Store)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ed-badge">Highlight Badge (Optional)</label>
+            <input type="text" id="ed-badge" placeholder="e.g. Popular, Sale, New" maxlength="20">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Categories</label>
+          <div id="ed-categories" class="editor-cats"></div>
+        </div>
+
+        <!-- Dynamic Prices Builder -->
+        <div class="price-builder">
+          <div class="price-builder__header">
+            <span class="price-builder__label">Prices / Plans (Optional)</span>
+            <button type="button" id="ed-add-price-btn" class="btn btn--ghost admin-btn-sm">+ Add Price</button>
+          </div>
+          <p class="price-builder__hint">Leave empty if prices are already printed on your poster image. Add rows to display live editable prices on the card and selectable plans in the order popup.</p>
+          <div id="ed-price-rows" class="price-builder__rows"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="ed-image-path">Poster Image Path</label>
+          <input type="text" id="ed-image-path" placeholder="poster/product.webp?v=2">
+        </div>
+
+        <div class="form-field">
+          <label for="ed-keywords">Search Keywords (English / Kurdish / Arabic)</label>
+          <textarea id="ed-keywords" rows="3" placeholder="Photoshop Lightroom فۆتۆشۆپ فوتوشوب ..."></textarea>
+        </div>
+
+        <div class="editor-footer">
+          <button type="button" id="editor-cancel" class="btn btn--ghost admin-btn-sm">Cancel</button>
+          <button type="submit" class="btn btn--accent admin-btn-sm">Apply to Draft</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── DELETE CONFIRMATION MODAL ── -->
+  <div id="delete-modal" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="admin-modal__dialog admin-modal__dialog--sm">
+      <div class="admin-modal__header">
+        <h2 id="delete-modal-title" class="admin-modal__title">Remove Product?</h2>
+        <button type="button" id="delete-close" class="admin-modal__close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="delete-preview">
+        <img id="delete-preview-img" src="" alt="Product thumbnail">
+        <span id="delete-preview-name" class="delete-preview__name">Product Name</span>
+      </div>
+
+      <p class="delete-modal__text">
+        Deleting removes this product from <code>products.json</code> once you click <strong>Save &amp; Publish</strong>. If you might bring it back later, use <strong>Hide Instead</strong>.
+      </p>
+
+      <div class="editor-footer">
+        <button type="button" id="delete-cancel" class="btn btn--ghost admin-btn-sm">Cancel</button>
+        <button type="button" id="delete-hide-btn" class="btn btn--ghost admin-btn-sm">Hide Instead</button>
+        <button type="button" id="delete-confirm-btn" class="btn admin-btn-danger admin-btn-sm">Delete Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST NOTIFICATION ── -->
+  <div id="admin-toast" class="toast" role="status" aria-live="polite">
+    <div class="toast__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <div class="toast__content">
+      <p id="admin-toast-title" class="toast__title"></p>
+      <p id="admin-toast-desc" class="toast__desc"></p>
+    </div>
+    <button type="button" id="admin-toast-close" class="toast__close" aria-label="Close notification">&times;</button>
+  </div>
+
+  <script src="background.js"></script>
+  <script src="admin.js"></script>
+</body>
+
+</html>
+
