@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T18:25:00.000Z",
+  "updatedAt": "2026-12-31T18:38:16.701Z",
   "categories": [
     {
       "id": "photography",
@@ -41,7 +41,16 @@
       "keywords": "Adobe Creative Cloud Pro All Applications Photoshop Lightroom Illustrator Premiere Pro After Effects InDesign XD Fresco AI Nano Banana Firefly Photography Video Editing Graphic Design AI فۆتۆشۆپ بريمير فوتوشوب ادوبي",
       "status": "active",
       "badge": "",
-      "prices": []
+      "prices": [
+        {
+          "label": "1 Month",
+          "amount": "20000"
+        },
+        {
+          "label": "4 Months",
+          "amount": "50000"
+        }
+      ]
     },
     {
       "id": "autodesk-education-apps",
@@ -192,4 +201,3 @@
     }
   ]
 }
-
