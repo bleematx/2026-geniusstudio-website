@@ -2944,18 +2944,12 @@ button {
   gap: 0.14rem;
   padding: 0.48rem 0.62rem;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.042);
+  background-color: rgba(255, 255, 255, 0.042);
   border: 1px solid rgba(255, 255, 255, 0.085);
   transition: border-color 0.22s var(--ease-apple),
     background-color 0.22s var(--ease-apple),
     transform 0.22s var(--ease-apple);
   min-width: 0;
-}
-
-.product-card__price-tile:hover {
-  border-color: rgba(34, 158, 217, 0.48);
-  background: rgba(34, 158, 217, 0.09);
-  transform: translateY(-1px);
 }
 
 .product-card__prices--single .product-card__price-tile {
@@ -2964,8 +2958,6 @@ button {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.58rem 0.78rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0%, rgba(34, 158, 217, 0.05) 100%);
-  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .product-card__prices--odd .product-card__price-tile:last-child {
@@ -2974,6 +2966,13 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0.48rem 0.72rem;
+}
+
+.product-card__price-tile:hover,
+.product-card__prices--single .product-card__price-tile:hover {
+  border-color: rgba(34, 158, 217, 0.48);
+  background-color: rgba(34, 158, 217, 0.09);
+  transform: translateY(-1px);
 }
 
 .product-card__price-label {
@@ -3022,18 +3021,14 @@ button {
 }
 
 [data-theme="light"] .product-card__price-tile {
-  background: rgba(15, 23, 42, 0.03);
+  background-color: rgba(15, 23, 42, 0.03);
   border-color: rgba(15, 23, 42, 0.08);
 }
 
-[data-theme="light"] .product-card__price-tile:hover {
-  background: rgba(26, 139, 199, 0.075);
+[data-theme="light"] .product-card__price-tile:hover,
+[data-theme="light"] .product-card__prices--single .product-card__price-tile:hover {
+  background-color: rgba(26, 139, 199, 0.075);
   border-color: rgba(26, 139, 199, 0.4);
-}
-
-[data-theme="light"] .product-card__prices--single .product-card__price-tile {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.025) 0%, rgba(26, 139, 199, 0.06) 100%);
-  border-color: rgba(15, 23, 42, 0.09);
 }
 
 [data-theme="light"] .product-card__prices--single .product-card__price-label {
