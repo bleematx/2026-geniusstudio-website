@@ -2987,11 +2987,8 @@ button {
 }
 
 .product-card__prices--single .product-card__price-label {
-  font-size: 0.74rem;
-  padding: 0.16rem 0.52rem;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  font-weight: 500;
   color: var(--clr-text-secondary);
 }
 
@@ -3029,12 +3026,6 @@ button {
 [data-theme="light"] .product-card__prices--single .product-card__price-tile:hover {
   background-color: rgba(26, 139, 199, 0.075);
   border-color: rgba(26, 139, 199, 0.4);
-}
-
-[data-theme="light"] .product-card__prices--single .product-card__price-label {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(15, 23, 42, 0.08);
-  color: var(--clr-text-secondary);
 }
 
 /* Order Modal Plan Selector */
