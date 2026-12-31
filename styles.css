@@ -2913,6 +2913,11 @@ button {
   color: var(--clr-text-secondary);
 }
 
+.product-card--oos .product-card__price-tile {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 /* Compact 2-Column Price Tiles & Hero Single-Plan Pricing */
 .product-card__body {
   padding: 0.95rem 1rem 1.05rem;

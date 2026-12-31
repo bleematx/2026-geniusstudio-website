@@ -529,9 +529,11 @@
           validPrices.forEach((p, priceIdx) => {
             const tile = document.createElement('div');
             tile.className = 'product-card__price-tile';
-            tile.setAttribute('role', 'button');
-            tile.setAttribute('tabindex', '0');
-            tile.setAttribute('aria-label', `${product.name} — ${p.label || 'Plan'} ${formatPriceText(p.amount)}`);
+            if (!isOos) {
+              tile.setAttribute('role', 'button');
+              tile.setAttribute('tabindex', '0');
+              tile.setAttribute('aria-label', `${product.name} — ${p.label || 'Plan'} ${formatPriceText(p.amount)}`);
+            }
 
             const lbl = document.createElement('span');
             lbl.className = 'product-card__price-label';
@@ -544,18 +546,20 @@
             tile.appendChild(lbl);
             tile.appendChild(amt);
 
-            tile.addEventListener('click', (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              openModal(product, priceIdx);
-            });
-            tile.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+            if (!isOos) {
+              tile.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 openModal(product, priceIdx);
-              }
-            });
+              });
+              tile.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  openModal(product, priceIdx);
+                }
+              });
+            }
 
             pricesWrap.appendChild(tile);
           });
@@ -689,8 +693,8 @@
           if (modalDeliveryText) modalDeliveryText.textContent = 'Instant Delivery';
         }
 
-        // Render selectable plans if prices exist
-        const validPrices = Array.isArray(product.prices)
+        // Render selectable plans only for in-stock products with prices
+        const validPrices = (!isOos && Array.isArray(product.prices))
           ? product.prices.filter(p => p && (p.label || p.amount))
           : [];
 
