@@ -321,18 +321,27 @@
     }));
   }
 
-  // ── Image Optimization to WebP in Browser ──
+  // ── Image Optimization to WebP in Browser (skips re-encoding already-optimized WebPs) ──
   function optimizeImageFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error('Could not read the selected image file.'));
       reader.onload = () => {
+        const origDataUrl = reader.result;
         const img = new Image();
         img.onerror = () => reject(new Error('Selected file is not a valid image.'));
         img.onload = () => {
           const maxDim = 900;
           let width = img.naturalWidth || 700;
           let height = img.naturalHeight || 700;
+
+          // Keep already-optimized WebP files untouched (zero generational quality loss)
+          if (file.type === 'image/webp' && width <= maxDim && height <= maxDim && file.size <= 160 * 1024) {
+            const base64 = origDataUrl.split(',')[1];
+            const sizeKb = Math.max(1, Math.round(file.size / 1024));
+            resolve({ dataUrl: origDataUrl, base64, ext: 'webp', sizeKb, width, height });
+            return;
+          }
 
           if (width > maxDim || height > maxDim) {
             if (width >= height) {
@@ -361,7 +370,7 @@
           const sizeKb = Math.max(1, Math.round((base64.length * 3) / 4 / 1024));
           resolve({ dataUrl, base64, ext, sizeKb, width, height });
         };
-        img.src = reader.result;
+        img.src = origDataUrl;
       };
       reader.readAsDataURL(file);
     });

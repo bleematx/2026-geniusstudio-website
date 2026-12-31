@@ -6,13 +6,13 @@ function Get-LogosHtml($files, $folder) {
     $html = "`r`n"
     foreach ($file in $files) {
         $name = $file.BaseName
-        $html += "        <div class=`"logo-item`"><img src=`"$folder/$($file.Name)`" alt=`"$name`"><span>$name</span></div>`r`n"
+        $html += "        <div class=`"logo-item`"><img src=`"$folder/$($file.Name)`" alt=`"$name`" loading=`"lazy`" decoding=`"async`"><span>$name</span></div>`r`n"
     }
     # Duplicate for continuous scroll
     $html += "        <!-- Duplicate -->`r`n"
     foreach ($file in $files) {
         $name = $file.BaseName
-        $html += "        <div class=`"logo-item`"><img src=`"$folder/$($file.Name)`" alt=`"$name`"><span>$name</span></div>`r`n"
+        $html += "        <div class=`"logo-item`"><img src=`"$folder/$($file.Name)`" alt=`"$name`" loading=`"lazy`" decoding=`"async`"><span>$name</span></div>`r`n"
     }
     $html += "        "
     return $html

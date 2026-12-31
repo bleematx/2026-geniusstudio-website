@@ -230,15 +230,36 @@
     });
   }
 
-  /* ---- Render loop ---- */
-  function render() {
+  /* ---- Render loop (pauses when tab is hidden & respects reduced motion) ---- */
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderFrame() {
     ctx.clearRect(0, 0, W, H);
     drawAmbient();
     drawGlow();
     drawConnections();
     particles.forEach(p => { p.update(); p.draw(); });
+  }
+
+  function render() {
+    if (document.hidden || prefersReducedMotion) {
+      animId = null;
+      return;
+    }
+    renderFrame();
     animId = requestAnimationFrame(render);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    } else if (!prefersReducedMotion && !animId) {
+      render();
+    }
+  });
 
   /* ---- Events ---- */
   window.addEventListener('resize', resize, { passive: true });
@@ -298,6 +319,13 @@
 
     /* ── Mobile nav ── */
     if (hamburger && drawer) {
+      const closeDrawer = () => {
+        if (!drawer.classList.contains('open')) return;
+        drawer.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.innerHTML = `<svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
+      };
+
       hamburger.addEventListener('click', () => {
         drawer.classList.toggle('open');
         const isOpen = drawer.classList.contains('open');
@@ -306,11 +334,13 @@
           ? `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
           : `<svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
       });
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-        drawer.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.innerHTML = `<svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`;
-      }));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          closeDrawer();
+          hamburger.focus();
+        }
+      });
     }
 
     /* ---- Scroll reveal ---- */
@@ -408,6 +438,10 @@
   });
 
   resize();
-  render();
+  if (prefersReducedMotion) {
+    renderFrame();
+  } else {
+    render();
+  }
 })();
 
