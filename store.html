@@ -202,82 +202,91 @@
   <!-- ORDER CHAT MODAL -->
   <div id="order-modal" class="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
     <div class="order-modal__dialog">
-      <button type="button" class="order-modal__close" id="modal-close" aria-label="Close dialog">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
 
-      <!-- Product Preview -->
-      <div class="order-modal__preview">
-        <img id="modal-product-img" src="" alt="Product Thumbnail" class="order-modal__thumb">
-        <div class="order-modal__info">
-          <h3 id="modal-product-name" class="order-modal__name">Software Name</h3>
-          <span id="modal-product-badge" class="order-modal__badge">
-            <span class="dot"></span>
-            <span id="modal-product-badge-text">Official Licence</span>
-          </span>
+      <!-- Modal Header & Product Preview -->
+      <div class="order-modal__header">
+        <div class="order-modal__preview">
+          <div class="order-modal__thumb-wrap">
+            <img id="modal-product-img" src="" alt="Product Thumbnail" class="order-modal__thumb">
+          </div>
+          <div class="order-modal__info">
+            <h3 id="modal-product-name" class="order-modal__name">Software Name</h3>
+            <span id="modal-product-badge" class="order-modal__badge">
+              <span class="dot"></span>
+              <span id="modal-product-badge-text">Official Licence</span>
+            </span>
+          </div>
         </div>
+        <button type="button" class="order-modal__close" id="modal-close" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
 
       <!-- Optional Plan / Price Selector (shown when prices are configured in Admin) -->
       <div id="modal-plans" class="order-modal__plans" style="display:none;">
-        <span class="order-modal__plans-title">Select Plan</span>
+        <span id="modal-plans-title" class="order-modal__section-label">Choose Your Plan</span>
         <div id="modal-plans-list" class="order-modal__plans-list"></div>
       </div>
 
-      <div class="order-modal__heading">Direct Order Channels</div>
-      <p id="modal-subheading" class="order-modal__subheading">Select your preferred app &mdash; your order message is pre-filled automatically:</p>
+      <div class="order-modal__channels-section">
+        <div id="modal-heading" class="order-modal__section-label">Direct Order Channels</div>
+        <p id="modal-subheading" class="order-modal__subheading">Tap your preferred app &mdash; your order message is pre-filled automatically.</p>
 
-      <!-- Action Channels -->
-      <div class="order-modal__channels">
-        <!-- WhatsApp -->
-        <a id="modal-wa-link" href="#" target="_blank" rel="noopener" class="order-channel-btn order-channel-btn--wa">
-          <div class="order-channel-btn__icon">
-            <svg viewBox="0 0 93 93" fill="currentColor">
-              <path d="M46.5.5C21.1.5.5 21.1.5 46.5c0 9.6 2.9 18.7 8.4 26.5L.7 91c-.2.4-.1.8.2 1.1.3.3.7.4 1.1.3l19.7-7.2c7.4 4.8 16 7.3 24.8 7.3h.1c25.4 0 46-20.6 46-46S71.8.5 46.5.5z"/>
-            </svg>
-          </div>
-          <div class="order-channel-btn__text">
-            <span class="order-channel-btn__title">WhatsApp</span>
-            <span class="order-channel-btn__sub">Instant Response &bull; Direct Chat</span>
-          </div>
-          <span class="order-channel-btn__tag">Fastest</span>
-        </a>
+        <!-- Action Channels -->
+        <div class="order-modal__channels">
+          <!-- WhatsApp -->
+          <a id="modal-wa-link" href="#" target="_blank" rel="noopener" class="order-channel-btn order-channel-btn--wa">
+            <div class="order-channel-btn__icon">
+              <svg viewBox="0 0 93 93" fill="currentColor">
+                <path d="M46.5.5C21.1.5.5 21.1.5 46.5c0 9.6 2.9 18.7 8.4 26.5L.7 91c-.2.4-.1.8.2 1.1.3.3.7.4 1.1.3l19.7-7.2c7.4 4.8 16 7.3 24.8 7.3h.1c25.4 0 46-20.6 46-46S71.8.5 46.5.5z"/>
+              </svg>
+            </div>
+            <div class="order-channel-btn__text">
+              <span class="order-channel-btn__title">WhatsApp</span>
+              <span class="order-channel-btn__sub">Instant Response &bull; Direct Chat</span>
+            </div>
+            <span class="order-channel-btn__tag">Fastest</span>
+            <svg class="order-channel-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
 
-        <!-- Telegram -->
-        <a id="modal-tg-link" href="#" target="_blank" rel="noopener" class="order-channel-btn order-channel-btn--tg">
-          <div class="order-channel-btn__icon">
-            <svg viewBox="0 0 448 376" fill="currentColor">
-              <path d="m446.7 34.4-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9L366.7 75.3c8.3-7.4-1.8-11.5-12.9-4.1l-236 148.6L16.2 188c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 2.2c18.4-6.9 34.5 4.1 28.5 32.2z"/>
-            </svg>
-          </div>
-          <div class="order-channel-btn__text">
-            <span class="order-channel-btn__title">Telegram</span>
-            <span class="order-channel-btn__sub">@mohammedhx2 &bull; Fast Activation</span>
-          </div>
-          <span class="order-channel-btn__tag">Direct</span>
-        </a>
+          <!-- Telegram -->
+          <a id="modal-tg-link" href="#" target="_blank" rel="noopener" class="order-channel-btn order-channel-btn--tg">
+            <div class="order-channel-btn__icon">
+              <svg viewBox="0 0 448 376" fill="currentColor">
+                <path d="m446.7 34.4-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9L366.7 75.3c8.3-7.4-1.8-11.5-12.9-4.1l-236 148.6L16.2 188c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 2.2c18.4-6.9 34.5 4.1 28.5 32.2z"/>
+              </svg>
+            </div>
+            <div class="order-channel-btn__text">
+              <span class="order-channel-btn__title">Telegram</span>
+              <span class="order-channel-btn__sub">@mohammedhx2 &bull; Fast Activation</span>
+            </div>
+            <span class="order-channel-btn__tag">Direct</span>
+            <svg class="order-channel-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
 
-        <!-- Messenger -->
-        <a id="modal-ms-link" href="https://m.me/geniusstudio.tech" target="_blank" rel="noopener" class="order-channel-btn order-channel-btn--ms">
-          <div class="order-channel-btn__icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.096.304 2.256.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.8 8.4l3.145 3.26 5.873-3.26-6.627 6.563z"/>
-            </svg>
-          </div>
-          <div class="order-channel-btn__text">
-            <span class="order-channel-btn__title">Facebook Messenger</span>
-            <span class="order-channel-btn__sub">m.me/geniusstudio.tech</span>
-          </div>
-          <span class="order-channel-btn__tag">Chat</span>
-        </a>
+          <!-- Messenger -->
+          <a id="modal-ms-link" href="https://m.me/geniusstudio.tech" target="_blank" rel="noopener" class="order-channel-btn order-channel-btn--ms">
+            <div class="order-channel-btn__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.373 0 0 4.974 0 11.111c0 3.498 1.744 6.614 4.469 8.654V24l4.088-2.242c1.096.304 2.256.464 3.443.464 6.627 0 12-4.975 12-11.111C24 4.974 18.627 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.8 8.4l3.145 3.26 5.873-3.26-6.627 6.563z"/>
+              </svg>
+            </div>
+            <div class="order-channel-btn__text">
+              <span class="order-channel-btn__title">Facebook Messenger</span>
+              <span class="order-channel-btn__sub">m.me/geniusstudio.tech</span>
+            </div>
+            <span class="order-channel-btn__tag">Chat</span>
+            <svg class="order-channel-btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
       </div>
 
-      <!-- Payment Methods -->
+      <!-- Payment Methods & Trust Strip -->
       <div class="order-modal__payments">
-        <span class="order-modal__payments-title">Accepted Payment Methods</span>
+        <span class="order-modal__section-label">Accepted Payments</span>
         <div class="order-modal__payment-grid">
           <div class="payment-method payment-method--fastpay">
             <img src="img/payments/fastpay.webp" alt="FastPay" class="payment-method__logo" width="128" height="128" loading="lazy">
@@ -296,12 +305,20 @@
             <span class="payment-method__name">SuperQi</span>
           </div>
         </div>
-        <div class="order-modal__instant-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
-          Instant Delivery
+
+        <div class="order-modal__trust-row">
+          <div id="modal-delivery-badge" class="order-modal__trust-pill order-modal__trust-pill--accent">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
+            <span id="modal-delivery-text">Instant Delivery</span>
+          </div>
+          <div class="order-modal__trust-pill order-modal__trust-pill--verified">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            <span>Genuine Licence</span>
+          </div>
         </div>
+
         <div class="order-modal__fallback">
-          <a id="modal-form-fallback" href="contact.html">Prefer to send via website form? Click here &rarr;</a>
+          <a id="modal-form-fallback" href="contact.html">Prefer the website contact form? <span>Open form &rarr;</span></a>
         </div>
       </div>
     </div>
@@ -329,8 +346,11 @@
       const modalBadge = document.getElementById('modal-product-badge');
       const modalBadgeText = document.getElementById('modal-product-badge-text');
       const modalPlans = document.getElementById('modal-plans');
+      const modalPlansTitle = document.getElementById('modal-plans-title');
       const modalPlansList = document.getElementById('modal-plans-list');
+      const modalHeading = document.getElementById('modal-heading');
       const modalSubheading = document.getElementById('modal-subheading');
+      const modalDeliveryText = document.getElementById('modal-delivery-text');
       const modalWaLink = document.getElementById('modal-wa-link');
       const modalTgLink = document.getElementById('modal-tg-link');
       const modalMsLink = document.getElementById('modal-ms-link');
@@ -611,11 +631,15 @@
         if (isOos) {
           modalBadge.classList.add('order-modal__badge--oos');
           modalBadgeText.textContent = 'Temporarily Out of Stock';
-          modalSubheading.textContent = 'Message us to get notified as soon as this licence is back in stock:';
+          if (modalHeading) modalHeading.textContent = 'Notify & Inquiry Channels';
+          modalSubheading.textContent = 'Message us and we will notify you as soon as this licence is back in stock.';
+          if (modalDeliveryText) modalDeliveryText.textContent = 'Restock Priority';
         } else {
           modalBadge.classList.remove('order-modal__badge--oos');
           modalBadgeText.textContent = 'Official Licence';
-          modalSubheading.textContent = 'Select your preferred app — your order message is pre-filled automatically:';
+          if (modalHeading) modalHeading.textContent = 'Direct Order Channels';
+          modalSubheading.textContent = 'Tap your preferred app — your order message is pre-filled automatically.';
+          if (modalDeliveryText) modalDeliveryText.textContent = 'Instant Delivery';
         }
 
         // Render selectable plans if prices exist
@@ -624,6 +648,11 @@
           : [];
 
         modalPlansList.innerHTML = '';
+        modalPlansList.classList.toggle('order-modal__plans-list--single', validPrices.length === 1);
+        if (modalPlansTitle) {
+          modalPlansTitle.textContent = validPrices.length === 1 ? 'Selected Plan' : 'Choose Your Plan';
+        }
+
         if (validPrices.length > 0) {
           selectedPlan = validPrices[0];
           validPrices.forEach((plan, idx) => {
@@ -631,17 +660,29 @@
             btn.type = 'button';
             btn.className = 'order-modal__plan-btn' + (idx === 0 ? ' is-selected' : '');
 
+            const meta = document.createElement('span');
+            meta.className = 'order-modal__plan-meta';
+
             if (plan.label) {
               const lbl = document.createElement('span');
+              lbl.className = 'order-modal__plan-label';
               lbl.textContent = plan.label;
-              btn.appendChild(lbl);
+              meta.appendChild(lbl);
             }
             if (plan.amount) {
               const amt = document.createElement('span');
               amt.className = 'order-modal__plan-amount';
               amt.textContent = plan.amount;
-              btn.appendChild(amt);
+              meta.appendChild(amt);
             }
+
+            const check = document.createElement('span');
+            check.className = 'order-modal__plan-check';
+            check.setAttribute('aria-hidden', 'true');
+            check.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+            btn.appendChild(meta);
+            btn.appendChild(check);
 
             btn.addEventListener('click', () => {
               modalPlansList.querySelectorAll('.order-modal__plan-btn').forEach(b => b.classList.remove('is-selected'));
