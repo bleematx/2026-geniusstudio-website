@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T18:51:04.602Z",
+  "updatedAt": "2026-12-31T19:01:22.344Z",
   "categories": [
     {
       "id": "photography",
@@ -31,12 +31,13 @@
     {
       "id": "adobe-creative-cloud-pro",
       "name": "Adobe Creative Cloud Pro",
-      "image": "poster/adobecc.webp?v=2",
+      "image": "poster/adobecc.webp?v=1798743122",
       "categories": [
         "photography",
         "video-editing",
         "graphic-design",
-        "ai"
+        "ai",
+        "productivity"
       ],
       "keywords": "Adobe Creative Cloud Pro All Applications Photoshop Lightroom Illustrator Premiere Pro After Effects InDesign XD Fresco AI Nano Banana Firefly Photography Video Editing Graphic Design AI فۆتۆشۆپ بريمير فوتوشوب ادوبي",
       "status": "active",
@@ -55,149 +56,222 @@
     {
       "id": "autodesk-education-apps",
       "name": "Autodesk Education Apps",
-      "image": "poster/autodesk.webp?v=2",
+      "image": "poster/autodesk.webp?v=1798743147",
       "categories": [
-        "3d-engineering"
+        "3d-engineering",
+        "productivity"
       ],
       "keywords": "Autodesk Education Applications AutoCAD Revit 3ds Max Fusion 360 Inventor Maya 3D Engineering Architecture Modeling CAD اوتوكاد مايا ثري دي",
       "status": "active",
       "badge": "",
-      "prices": []
-    },
-    {
-      "id": "canva-education",
-      "name": "Canva Education",
-      "image": "poster/canva.webp?v=2",
-      "categories": [
-        "graphic-design",
-        "productivity",
-        "video-editing",
-        "ai"
-      ],
-      "keywords": "Canva Education Pro Design Templates Presentation Posters Flyers Resumes CV Graphics Social Media Graphic Design Video Editing Productivity AI Magic Studio کانڤا كانفا",
-      "status": "active",
-      "badge": "",
-      "prices": []
-    },
-    {
-      "id": "capcut-pro",
-      "name": "CapCut Pro",
-      "image": "poster/capcut.webp?v=2",
-      "categories": [
-        "video-editing",
-        "ai"
-      ],
-      "keywords": "CapCut Pro AI-Powered Video Editor Effects Transitions Smart Tools Video Editing Desktop Mobile Web AI Video Generator کاپکەت كاب كات",
-      "status": "active",
-      "badge": "",
-      "prices": []
-    },
-    {
-      "id": "envato-elements-bot",
-      "name": "Envato Elements Bot",
-      "image": "poster/envato.webp?v=2",
-      "categories": [
-        "graphic-design",
-        "photography",
-        "video-editing",
-        "productivity"
-      ],
-      "keywords": "Envato Elements Bot Graphic Templates Presentation Templates Photos Videos Fonts Stock Assets Graphic Design Photography Video Editing Productivity Telegram Bot ئینڤاتۆ انفاتو",
-      "status": "active",
-      "badge": "",
-      "prices": []
-    },
-    {
-      "id": "google-ai-pro",
-      "name": "Google AI Pro",
-      "image": "poster/google_ai.webp?v=2",
-      "categories": [
-        "ai",
-        "productivity",
-        "video-editing",
-        "photography",
-        "graphic-design"
-      ],
-      "keywords": "Google AI Pro Gemini Advanced Veo 3 Veo 3.1 Flow Whisk Video AI 2TB Google One Storage Cloud Antigravity Gemini Code Assist AI Productivity Video Editing Photography Graphic Design گۆگڵ جوجل جيميني",
-      "status": "active",
-      "badge": "",
-      "prices": []
-    },
-    {
-      "id": "internet-download-manager",
-      "name": "Internet Download Manager",
-      "image": "poster/idm.webp?v=2",
-      "categories": [
-        "productivity"
-      ],
-      "keywords": "Internet Download Manager IDM Download Accelerator Browser Integration Chrome Firefox Edge Downloader Productivity Official Key Lifetime ئایدیئێم داونلۆد",
-      "status": "active",
-      "badge": "",
-      "prices": []
-    },
-    {
-      "id": "magnific-ai-freepik",
-      "name": "Magnific AI (Freepik)",
-      "image": "poster/magnific.webp?v=2",
-      "categories": [
-        "photography",
-        "graphic-design",
-        "video-editing",
-        "ai"
-      ],
-      "keywords": "Magnific Premium Freepik Premium AI Upscaler Photos Videos Vectors Templates Photography Graphic Design Video Editing AI Image Enhancer Generator ماگنیفیک فريپيك فريبك",
-      "status": "active",
-      "badge": "",
-      "prices": []
+      "prices": [
+        {
+          "label": "1 Year",
+          "amount": "15,000"
+        }
+      ]
     },
     {
       "id": "microsoft-office-365",
       "name": "Microsoft Office 365",
-      "image": "poster/o365.webp?v=2",
+      "image": "poster/o365.webp?v=1798743417",
       "categories": [
         "productivity"
       ],
       "keywords": "Microsoft Office 365 Word Excel PowerPoint Teams OneDrive Outlook Defender Cloud Storage Productivity Office Suite مایکرۆسۆفت ئۆفیس وۆرد ئێکسڵ اوفيس",
       "status": "active",
       "badge": "",
-      "prices": []
+      "prices": [
+        {
+          "label": "1 Year",
+          "amount": "40,000"
+        }
+      ]
     },
     {
-      "id": "notion-business",
-      "name": "Notion Business",
-      "image": "poster/notion.webp?v=2",
+      "id": "envato-elements-bot",
+      "name": "Envato Elements Bot",
+      "image": "poster/envato.webp?v=1798743234",
       "categories": [
-        "productivity",
-        "ai"
+        "photography",
+        "video-editing",
+        "graphic-design",
+        "productivity"
       ],
-      "keywords": "Notion Business AI Workspace Notes Docs Productivity Project Management Wiki Database Task Tracking نۆشن نوشن",
-      "status": "out_of_stock",
+      "keywords": "Envato Elements Bot Graphic Templates Presentation Templates Photos Videos Fonts Stock Assets Graphic Design Photography Video Editing Productivity Telegram Bot ئینڤاتۆ انفاتو",
+      "status": "active",
       "badge": "",
-      "prices": []
+      "prices": [
+        {
+          "label": "1 Month",
+          "amount": "8,000"
+        },
+        {
+          "label": "3 Months",
+          "amount": "22,000"
+        },
+        {
+          "label": "6 Months",
+          "amount": "41,000"
+        },
+        {
+          "label": "1 Year",
+          "amount": "65,000"
+        }
+      ]
+    },
+    {
+      "id": "google-ai-pro",
+      "name": "Google AI Pro",
+      "image": "poster/google_ai.webp?v=1798743318",
+      "categories": [
+        "photography",
+        "video-editing",
+        "graphic-design",
+        "ai",
+        "productivity"
+      ],
+      "keywords": "Google AI Pro Gemini Advanced Veo 3 Veo 3.1 Flow Whisk Video AI 2TB Google One Storage Cloud Antigravity Gemini Code Assist AI Productivity Video Editing Photography Graphic Design گۆگڵ جوجل جيميني",
+      "status": "active",
+      "badge": "",
+      "prices": [
+        {
+          "label": "1 Year",
+          "amount": "40,000"
+        }
+      ]
+    },
+    {
+      "id": "magnific-ai-freepik",
+      "name": "Magnific AI (by Freepik)",
+      "image": "poster/magnific.webp?v=1798743354",
+      "categories": [
+        "photography",
+        "video-editing",
+        "graphic-design",
+        "ai",
+        "productivity"
+      ],
+      "keywords": "Magnific Premium Freepik Premium AI Upscaler Photos Videos Vectors Templates Photography Graphic Design Video Editing AI Image Enhancer Generator ماگنیفیک فريپيك فريبك",
+      "status": "active",
+      "badge": "",
+      "prices": [
+        {
+          "label": "1 Year",
+          "amount": "210,000"
+        }
+      ]
+    },
+    {
+      "id": "capcut-pro",
+      "name": "CapCut Pro",
+      "image": "poster/capcut.webp?v=1798743217",
+      "categories": [
+        "video-editing",
+        "ai",
+        "productivity"
+      ],
+      "keywords": "CapCut Pro AI-Powered Video Editor Effects Transitions Smart Tools Video Editing Desktop Mobile Web AI Video Generator کاپکەت كاب كات",
+      "status": "active",
+      "badge": "",
+      "prices": [
+        {
+          "label": "1 Month",
+          "amount": "10,000"
+        }
+      ]
+    },
+    {
+      "id": "canva-education",
+      "name": "Canva Education",
+      "image": "poster/canva.webp?v=1798743180",
+      "categories": [
+        "video-editing",
+        "graphic-design",
+        "productivity"
+      ],
+      "keywords": "Canva Education Pro Design Templates Presentation Posters Flyers Resumes CV Graphics Social Media Graphic Design Video Editing Productivity AI Magic Studio کانڤا كانفا",
+      "status": "active",
+      "badge": "",
+      "prices": [
+        {
+          "label": "1 Year",
+          "amount": "5,000"
+        },
+        {
+          "label": "2 Years",
+          "amount": "8,000"
+        }
+      ]
+    },
+    {
+      "id": "internet-download-manager",
+      "name": "Internet Download Manager",
+      "image": "poster/idm.webp?v=1798743337",
+      "categories": [
+        "productivity"
+      ],
+      "keywords": "Internet Download Manager IDM Download Accelerator Browser Integration Chrome Firefox Edge Downloader Productivity Official Key Lifetime ئایدیئێم داونلۆد",
+      "status": "active",
+      "badge": "",
+      "prices": [
+        {
+          "label": "Lifetime",
+          "amount": "35,000"
+        }
+      ]
     },
     {
       "id": "protonvpn",
       "name": "ProtonVPN",
-      "image": "poster/protonvpn.webp?v=2",
+      "image": "poster/protonvpn.webp?v=1798743553",
       "categories": [
         "productivity"
       ],
       "keywords": "ProtonVPN Ultimate VPN Privacy Protection Security NetShield Ad Blocker Anti Malware Accelerator Productivity Safe Browsing بروتون ڤی پی ئێن في بي ان",
       "status": "active",
       "badge": "",
-      "prices": []
+      "prices": [
+        {
+          "label": "1 Month",
+          "amount": "10,000"
+        }
+      ]
     },
     {
       "id": "windows-license-key",
-      "name": "Windows License Key",
-      "image": "poster/windows.webp?v=2",
+      "name": "Windows 11 Pro Key",
+      "image": "poster/windows.webp?v=1798743586",
       "categories": [
         "productivity"
       ],
       "keywords": "Windows License Key Windows 10 Windows 11 Pro Home Genuine Official Lifetime OS Operating System Productivity ویندۆز ويندوز 10 11",
       "status": "active",
       "badge": "",
-      "prices": []
+      "prices": [
+        {
+          "label": "Lifetime",
+          "amount": "15,000"
+        }
+      ]
+    },
+    {
+      "id": "notion-business",
+      "name": "Notion Business",
+      "image": "poster/notion.webp?v=1798743595",
+      "categories": [
+        "ai",
+        "productivity"
+      ],
+      "keywords": "Notion Business AI Workspace Notes Docs Productivity Project Management Wiki Database Task Tracking نۆشن نوشن",
+      "status": "out_of_stock",
+      "badge": "",
+      "prices": [
+        {
+          "label": "3 Months",
+          "amount": "15,000"
+        }
+      ]
     }
   ]
 }
